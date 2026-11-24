@@ -5,7 +5,11 @@
 #
 # Stage 1 downloads the full Linux toolchain; stage 2 keeps only the parts the
 # DS build uses.
-ARG BLOCKSDS_IMAGE=skylyrac/blocksds:slim-latest
+# The base image is fixed by its digest, so each build gets the same BlocksDS,
+# libnds and GCC. This digest is BlocksDS v1.25.0 (the slim image of
+# 2026-11-05). To update, pull skylyrac/blocksds:slim-latest, put its digest
+# here, and run docker/test-runtime.sh and an example in an emulator.
+ARG BLOCKSDS_IMAGE=skylyrac/blocksds@sha256:c5f19b95d9c2f312e6a68ea244d2ed5120203b4b82af9785937a349096f8e5e4
 
 FROM ${BLOCKSDS_IMAGE} AS swift-full
 ARG SWIFT_SNAPSHOT=swift-DEVELOPMENT-SNAPSHOT-2026-11-01-a
