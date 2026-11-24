@@ -12,6 +12,9 @@
 
 /// Convert an integer to `v16` (`inttov16`).
 @inline(__always) public func inttov16(_ n: Int32) -> v16 { v16(truncatingIfNeeded: n << 12) }
+/// Convert an `f32` to `v16` (`f32tov16`). Both have 12 fraction bits; the value
+/// is truncated to the 4.12 range of `v16`.
+@inline(__always) public func f32tov16(_ n: Int32) -> v16 { v16(truncatingIfNeeded: n) }
 /// Convert a float to `v16` (`floattov16`).
 @inline(__always) public func floattov16(_ n: Float) -> v16 { v16(n * Float(1 << 12)) }
 

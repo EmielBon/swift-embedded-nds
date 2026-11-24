@@ -7,6 +7,8 @@
 // `nds_auth_*`); those are surfaced here as extensions.
 //===----------------------------------------------------------------------===//
 
+// Not ported to BlocksDS yet: its dswifi has a different API and no `wfc*`.
+#if !BLOCKSDS
 public enum Wifi {
     /// Bring up wifi, optionally using the firmware's stored WFC settings
     /// (`Wifi_InitDefault`). Returns true on success.
@@ -83,3 +85,4 @@ public extension UnsafeMutablePointer where Pointee == WlanAuthData {
     /// Set a WEP key (`nds_auth_set_wep`).
     @inline(__always) func setWEP(_ key: UnsafePointer<CChar>, length: UInt32) { nds_auth_set_wep(self, key, length) }
 }
+#endif // !BLOCKSDS

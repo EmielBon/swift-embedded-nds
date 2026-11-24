@@ -31,7 +31,11 @@ public enum Console {
         consoleSelect(console)
     }
 
+    #if BLOCKSDS
+    @inline(__always) public static var current: UnsafeMutablePointer<PrintConsole>? { UnsafeMutablePointer(mutating: consoleGetDefault()) }
+    #else
     @inline(__always) public static var current: UnsafeMutablePointer<PrintConsole>? { consoleGetDefault() }
+    #endif
     @inline(__always) public static func clear() { consoleClear() }
 
     /// Restrict output to a sub-rectangle of the console (`consoleSetWindow`).

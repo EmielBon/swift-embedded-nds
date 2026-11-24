@@ -12,7 +12,14 @@ public enum Touch {
     @inline(__always)
     public static func read() -> (position: touchPosition, isTouched: Bool) {
         var pos = touchPosition()
+    #if BLOCKSDS
+        // BlocksDS `touchRead` has no return value; the pen state is a key bit
+        // (KEY_TOUCH), updated by `scanKeys`.
+        touchRead(&pos)
+        let touched = (keysHeld() & (1 << 12)) != 0
+    #else
         let touched = touchRead(&pos)
+    #endif
         return (pos, touched)
     }
 
@@ -20,7 +27,12 @@ public enum Touch {
     /// being touched (mirrors the C `touchRead(&pos)` signature).
     @inline(__always)
     public static func read(into pos: inout touchPosition) -> Bool {
+    #if BLOCKSDS
         touchRead(&pos)
+        return (keysHeld() & (1 << 12)) != 0
+    #else
+        touchRead(&pos)
+    #endif
     }
 }
 

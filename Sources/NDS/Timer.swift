@@ -7,6 +7,12 @@
 //===----------------------------------------------------------------------===//
 
 /// The four hardware timer channels (0...3) and the CPU cycle counter.
+#if BLOCKSDS
+@inline(__always) private func id(_ channel: UInt32) -> Int32 { Int32(channel) }
+#else
+@inline(__always) private func id(_ channel: UInt32) -> UInt32 { channel }
+#endif
+
 public enum Timer {
 
     /// The timer's clock prescaler (`ClockDivider`).
@@ -35,20 +41,20 @@ public enum Timer {
     @inline(__always)
     public static func start(_ channel: UInt32, divider: Divider, reload: UInt16,
                              callback: (@convention(c) () -> Void)? = nil) {
-        timerStart(channel, divider.c, reload, callback)
+        timerStart(id(channel), divider.c, reload, callback)
     }
 
     /// Ticks elapsed since the last call (`timerElapsed`).
-    @inline(__always) public static func elapsed(_ channel: UInt32) -> UInt16 { timerElapsed(channel) }
+    @inline(__always) public static func elapsed(_ channel: UInt32) -> UInt16 { timerElapsed(id(channel)) }
     /// Current raw counter value (`timerTick`).
-    @inline(__always) public static func tick(_ channel: UInt32) -> UInt16 { timerTick(channel) }
+    @inline(__always) public static func tick(_ channel: UInt32) -> UInt16 { timerTick(id(channel)) }
     /// Pause the timer, returning its current value (`timerPause`).
     @discardableResult
-    @inline(__always) public static func pause(_ channel: UInt32) -> UInt16 { timerPause(channel) }
-    @inline(__always) public static func unpause(_ channel: UInt32) { timerUnpause(channel) }
+    @inline(__always) public static func pause(_ channel: UInt32) -> UInt16 { timerPause(id(channel)) }
+    @inline(__always) public static func unpause(_ channel: UInt32) { timerUnpause(id(channel)) }
     /// Stop the timer, returning its final value (`timerStop`).
     @discardableResult
-    @inline(__always) public static func stop(_ channel: UInt32) -> UInt16 { timerStop(channel) }
+    @inline(__always) public static func stop(_ channel: UInt32) -> UInt16 { timerStop(id(channel)) }
 
     @inline(__always) public static func ticksToMicroseconds(_ ticks: UInt32) -> UInt32 { timerTicks2usec(ticks) }
     @inline(__always) public static func ticksToMilliseconds(_ ticks: UInt32) -> UInt32 { timerTicks2msec(ticks) }

@@ -107,6 +107,8 @@ public extension Background {
 
     /// The main-engine background palette (`BG_PALETTE`).
     @inline(__always) static var palette: UnsafeMutablePointer<UInt16>? { nds_bg_palette() }
+    /// The sub-engine background palette (`BG_PALETTE_SUB`).
+    @inline(__always) static var paletteSub: UnsafeMutablePointer<UInt16>? { nds_bg_palette_sub() }
     /// The main-engine background graphics base (`BG_GFX`).
     @inline(__always) static var gfx: UnsafeMutablePointer<UInt16>? { nds_bg_gfx() }
 

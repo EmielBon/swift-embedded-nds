@@ -21,14 +21,26 @@ public enum OnScreenKeyboard {
         keyboardInit(keyboard, layer, kind.c, size, mapBase, tileBase, mainDisplay, loadGraphics)
     }
 
+    #if BLOCKSDS
+    @inline(__always) public static var current: UnsafeMutablePointer<Keyboard>? { UnsafeMutablePointer(mutating: keyboardGetDefault()) }
+    #else
     @inline(__always) public static var current: UnsafeMutablePointer<Keyboard>? { keyboardGetDefault() }
+    #endif
     @inline(__always) public static func show() { keyboardShow() }
     @inline(__always) public static func hide() { keyboardHide() }
 
     /// Advance keyboard input, returning the pressed character or -1 (`keyboardUpdate`).
+    #if BLOCKSDS
+    @inline(__always) public static func update() -> Int32 { Int32(keyboardUpdate()) }
+    #else
     @inline(__always) public static func update() -> Int32 { keyboardUpdate() }
+    #endif
     /// Block for a single character (`keyboardGetChar`).
+    #if BLOCKSDS
+    @inline(__always) public static func getChar() -> Int32 { Int32(keyboardGetChar()) }
+    #else
     @inline(__always) public static func getChar() -> Int32 { keyboardGetChar() }
+    #endif
     /// Read a string into `buffer` (`keyboardGetString`).
     @inline(__always) public static func getString(into buffer: UnsafeMutablePointer<CChar>, maxLength: Int32) {
         keyboardGetString(buffer, maxLength)

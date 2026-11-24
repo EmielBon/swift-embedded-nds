@@ -2,10 +2,17 @@
 # common.mk -- shared build rules for the Swift NDS examples.
 #
 # An example Makefile sets TARGET (and optionally NDS_TITLE / NDS_SUBTITLE) and
-# then `include ../common/common.mk`. Each example has a single source/main.swift,
+# then `include ../../common/common.mk`. Each example has a single source/main.swift,
 # compiled against the `NDS` overlay module and the `CNDS` C interop, both under
 # Sources/ (the Swift package).
 #---------------------------------------------------------------------------------
+
+# BlocksDS SDK: when BLOCKSDS is set (the BlocksDS docker images set it), use
+# the BlocksDS rules instead of the devkitPro rules below.
+ifneq ($(strip $(BLOCKSDS)),)
+include $(dir $(lastword $(MAKEFILE_LIST)))blocksds.mk
+else
+
 .SUFFIXES:
 
 ifeq ($(strip $(DEVKITPRO)),)
@@ -36,6 +43,18 @@ TARGET		?=	$(notdir $(CURDIR))
 NDS_TITLE	?=	$(TARGET)
 NDS_SUBTITLE	?=	swift-nds
 BUILD		:=	build
+
+# Swift sources of the program. The default is the single source/main.swift of
+# an example. A larger project sets SWIFT_SRC to a list of files before it
+# includes this makefile. All files compile together as one module, and the
+# file with the name main.swift has the entry point.
+SWIFT_SRC	?=	source/main.swift
+SWIFT_MODULE	?=	main
+
+# Optimization level of the Swift code. Don't use -Osize: for armv5te it
+# compiles string appends incorrectly. A string that got the text of an integer
+# loses the text that is appended after it, and later appends corrupt memory.
+SWIFT_OPT	?=	-O
 
 LIBNDS		:=	$(DEVKITPRO)/libnds
 CALICO		:=	$(DEVKITPRO)/calico
@@ -72,7 +91,7 @@ LIBS		?=	-lnds9 -lcalico_ds9 -lm
 #---------------------------------------------------------------------------------
 SWIFTFLAGS	:=	-target armv5te-none-none-eabi \
 			-enable-experimental-feature Embedded \
-			-wmo -Osize \
+			-wmo $(SWIFT_OPT) \
 			-Xcc -DARM9 -Xcc -D__NDS__ \
 			-Xcc -march=armv5te -Xcc -mfloat-abi=soft \
 			-Xcc -isystem -Xcc $(DEVKITARM)/arm-none-eabi/include \
@@ -246,9 +265,10 @@ $(BUILD)/NDS.o: $(NDS_SRC) $(CNDS_DIR)/module.modulemap $(CNDS_DIR)/nds_umbrella
 
 # Swift -> object. Depends on NDS.o so NDS.swiftmodule exists before `import NDS`.
 # ASSET_FLAGS (the per-example grit bridging header) is added here only.
-$(BUILD)/main.swift.o: source/main.swift $(BUILD)/NDS.o $(SWIFTDEPS) | $(BUILD)
-	@echo compiling $(notdir $<)
-	$(SWIFTC) $(SWIFTFLAGS) $(ASSET_FLAGS) -c $< -o $@
+$(BUILD)/main.swift.o: $(SWIFT_SRC) $(BUILD)/NDS.o $(SWIFTDEPS) | $(BUILD)
+	@echo compiling $(notdir $(SWIFT_SRC))
+	$(SWIFTC) $(SWIFTFLAGS) $(ASSET_FLAGS) -module-name $(SWIFT_MODULE) -c $(SWIFT_SRC) -o $@
+	@touch $@
 
 # Shared C shim -> object (devkitARM)
 $(BUILD)/shim.o: $(CNDS_DIR)/shim.c $(CNDS_DIR)/shim.h | $(BUILD)
@@ -277,3 +297,5 @@ $(TARGET).nds: $(TARGET).elf $(ARM7_ELF)
 clean:
 	@echo clean ...
 	@rm -fr $(BUILD) $(TARGET).elf $(TARGET).nds $(TARGET).map
+
+endif # BLOCKSDS

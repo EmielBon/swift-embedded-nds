@@ -144,7 +144,11 @@ public enum GL {
 
     /// Load a texture palette / colour table (`glColorTableEXT`).
     @inline(__always) public static func colorTable(_ table: UnsafePointer<UInt16>?, width: UInt16, target: Int32 = 0) {
+    #if BLOCKSDS
+        glColorTableEXT(target, 0, Int(width), 0, 0, table)
+    #else
         glColorTableEXT(target, 0, width, 0, 0, table)
+    #endif
     }
     /// Bind a previously-generated palette to the active texture (`glAssignColorTable`).
     @inline(__always) public static func assignColorTable(name: Int32, target: Int32 = 0) {

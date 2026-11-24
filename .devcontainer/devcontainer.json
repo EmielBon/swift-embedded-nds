@@ -1,0 +1,23 @@
+// Open this repository in the swift-blocksds image (docker/Dockerfile), so the
+// Swift plugin and its language server see the DS toolchain and the libnds
+// headers. Build the image first: docker build -t swift-blocksds docker/
+{
+  "name": "swift-embedded-nds (BlocksDS)",
+  "image": "swift-blocksds",
+  // Same path as docker/make.sh, so build output and index data agree.
+  "workspaceMount": "source=${localWorkspaceFolder},target=/work,type=bind",
+  "workspaceFolder": "/work",
+  // Write compile_commands.json and the NDS module for the language server.
+  "postCreateCommand": "docker/ide-setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": ["swiftlang.swift-vscode"],
+      "settings": {
+        // The image has no SwiftPM. The examples build with make.
+        "swift.disableAutoResolve": true,
+        "swift.autoGenerateLaunchConfigurations": false,
+        "swift.disableSwiftPackageManagerIntegration": true
+      }
+    }
+  }
+}

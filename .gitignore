@@ -30,7 +30,7 @@ playground.xcworkspace
 # .swiftpm
 
 .build/
-*/build/*
+examples/*/build/*
 *.o
 *.map
 *.nds
@@ -66,3 +66,9 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+
+# Language server data (docker/ide-setup.sh)
+compile_commands.json
+
+# Runtime tests (docker/test-runtime.sh)
+tests/runtime/build/

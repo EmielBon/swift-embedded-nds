@@ -42,7 +42,7 @@ jobs:
         run: |
           export PATH="$DEVKITPRO/tools/bin:$DEVKITARM/bin:$PATH"
           status=0
-          for dir in */; do
+          for dir in examples/*/; do
             dir=${dir%/}
             [ -f "$dir/Makefile" ] || continue
             echo "::group::$dir"
@@ -55,5 +55,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: nds-roms
-          path: '*/*.nds'
+          path: 'examples/*/*.nds'
           if-no-files-found: error

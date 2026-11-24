@@ -78,7 +78,14 @@ public enum GL2D {
                                      texcoords: UnsafePointer<UInt32>, type: GL_TEXTURE_TYPE_ENUM,
                                      sizeX: Int32, sizeY: Int32, param: Int32, paletteWidth: Int32,
                                      palette: UnsafePointer<UInt16>?, texture: UnsafePointer<UInt8>) -> Int32 {
+    #if BLOCKSDS
+        // BlocksDS texcoord tables hold 16-bit entries; rebuild the table with
+        // `uint16_t` before use. This call only reinterprets the pointer.
+        glLoadSpriteSet(sprite, frames, UnsafeRawPointer(texcoords).assumingMemoryBound(to: UInt16.self),
+                        type, sizeX, sizeY, param, paletteWidth, palette, texture)
+    #else
         glLoadSpriteSet(sprite, frames, texcoords, type, sizeX, sizeY, param, paletteWidth, palette, texture)
+    #endif
     }
 
     @discardableResult

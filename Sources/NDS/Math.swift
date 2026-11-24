@@ -30,13 +30,21 @@ public enum Math {
 
     @inline(__always) public static func divf32(_ num: Int32, _ den: Int32) -> Int32 { CNDS.divf32(num, den) }
     @inline(__always) public static func mulf32(_ a: Int32, _ b: Int32) -> Int32 { CNDS.mulf32(a, b) }
+    #if BLOCKSDS
+    @inline(__always) public static func sqrtf32(_ a: Int32) -> Int32 { Int32(bitPattern: CNDS.sqrtf32(UInt32(bitPattern: a))) }
+    #else
     @inline(__always) public static func sqrtf32(_ a: Int32) -> Int32 { CNDS.sqrtf32(a) }
+    #endif
 
     // MARK: Integer hardware divide / sqrt
 
     @inline(__always) public static func div(_ num: Int32, _ den: Int32) -> Int32 { div32(num, den) }
     @inline(__always) public static func mod(_ num: Int32, _ den: Int32) -> Int32 { mod32(num, den) }
+    #if BLOCKSDS
+    @inline(__always) public static func sqrt(_ a: Int32) -> UInt32 { sqrt32(UInt32(bitPattern: a)) }
+    #else
     @inline(__always) public static func sqrt(_ a: Int32) -> UInt32 { sqrt32(a) }
+    #endif
 
     // MARK: f32 vector helpers
 

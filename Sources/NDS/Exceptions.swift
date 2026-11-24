@@ -10,5 +10,9 @@ public enum Exceptions {
     @inline(__always) public static func installDefaultHandler() { defaultExceptionHandler() }
 
     /// Install a custom exception handler (`setExceptionHandler`). Non-capturing.
+    #if BLOCKSDS
+    @inline(__always) public static func setHandler(_ handler: VoidFn) { setExceptionHandler(handler) }
+    #else
     @inline(__always) public static func setHandler(_ handler: ExcptHandler) { setExceptionHandler(handler) }
+    #endif
 }

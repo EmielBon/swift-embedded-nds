@@ -13,12 +13,21 @@ public enum Sound {
     public enum Format {
         case pcm8, pcm16, adpcm, psg
         @inline(__always) var c: SoundFormat {
+            #if BLOCKSDS
+            switch self {
+            case .pcm8:  return SoundFormat_8Bit
+            case .pcm16: return SoundFormat_16Bit
+            case .adpcm: return SoundFormat_ADPCM
+            case .psg:   return SoundFormat_PSG
+            }
+            #else
             switch self {
             case .pcm8:  return SoundFmt_Pcm8
             case .pcm16: return SoundFmt_Pcm16
             case .adpcm: return SoundFmt_ImaAdpcm
             case .psg:   return SoundFmt_Psg
             }
+            #endif
         }
     }
 
@@ -26,6 +35,18 @@ public enum Sound {
     public enum Duty {
         case d0, d12, d25, d37, d50, d62, d75, d87
         @inline(__always) var c: DutyCycle {
+            #if BLOCKSDS
+            switch self {
+            case .d0:  return DutyCycle_0
+            case .d12: return DutyCycle_12
+            case .d25: return DutyCycle_25
+            case .d37: return DutyCycle_37
+            case .d50: return DutyCycle_50
+            case .d62: return DutyCycle_62
+            case .d75: return DutyCycle_75
+            case .d87: return DutyCycle_87
+            }
+            #else
             switch self {
             case .d0:  return SoundDuty_0
             case .d12: return SoundDuty_12_5
@@ -36,6 +57,7 @@ public enum Sound {
             case .d75: return SoundDuty_75
             case .d87: return SoundDuty_87_5
             }
+            #endif
         }
     }
 

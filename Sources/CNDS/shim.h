@@ -58,6 +58,7 @@ int nds_write_file(const char *name, const void *data, unsigned len);
 // Returns the length, or -1 on EOF. (ap_search SSID / key entry.)
 int nds_read_line(char *buf, int size);
 
+#ifndef __BLOCKSDS__ // the calico Wlan* types do not exist in BlocksDS
 // WlanBssDesc field access (the struct has a union + a fixed char[] SSID that
 // import awkwardly into Swift). These only touch struct fields -- no wlan/wfc
 // calls -- so they add no dswifi link dependency to the shared shim.
@@ -73,6 +74,7 @@ void     nds_ap_set_auth_type(WlanBssDesc *ap, int t);
 // WlanAuthData helpers (also struct-only: no dswifi link dependency).
 void nds_auth_clear(WlanAuthData *a);
 void nds_auth_set_wep(WlanAuthData *a, const char *k, unsigned n);
+#endif // !__BLOCKSDS__
 
 // SPRITE_PALETTE / SPRITE_PALETTE_SUB pointer macros.
 unsigned short *nds_sprite_palette(void);
@@ -84,6 +86,7 @@ unsigned short *nds_sprite_gfx_sub(void);
 
 // BG_PALETTE / BG_GFX pointer macros.
 unsigned short *nds_bg_palette(void);
+unsigned short *nds_bg_palette_sub(void);
 unsigned short *nds_bg_gfx(void);
 
 // CHAR_BASE_BLOCK / SCREEN_BASE_BLOCK address macros, and a BGCTRL[] register

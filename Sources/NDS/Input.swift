@@ -25,11 +25,20 @@ public struct Key: OptionSet {
     public static let l      = Key(rawValue: 1 << 9)
     public static let x      = Key(rawValue: 1 << 10)
     public static let y      = Key(rawValue: 1 << 11)
+    // Bits 12-14 have a different order in the BlocksDS libnds.
+    #if BLOCKSDS
+    /// The touchscreen (`KEY_TOUCH`).
+    public static let touch  = Key(rawValue: 1 << 12)
+    /// The lid/hinge sensor (`KEY_LID`).
+    public static let hinge  = Key(rawValue: 1 << 13)
+    public static let debug  = Key(rawValue: 1 << 14)
+    #else
     /// The lid/hinge sensor (`KEY_HINGE` / `KEY_LID`).
     public static let hinge  = Key(rawValue: 1 << 12)
     public static let debug  = Key(rawValue: 1 << 13)
     /// The touchscreen (`KEY_TOUCH` = `BIT(14)`, which the importer drops).
     public static let touch  = Key(rawValue: 1 << 14)
+    #endif
 }
 
 /// The keypad. Call `Keys.scan()` once per frame, then read `down`/`held`/`up`.

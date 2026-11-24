@@ -8,9 +8,18 @@
 #include <stdint.h>
 #include <stddef.h>
 
-#include <calico/arm/common.h>
 #include <fat.h>
+#ifdef __BLOCKSDS__
+// BlocksDS: no calico, and picolibc has no integer-only stdio variants.
+#define iprintf printf
+#define iscanf  scanf
+typedef int ArmIrqState;
+#define armIrqLockByPsr()     enterCriticalSection()
+#define armIrqUnlockByPsr(st) leaveCriticalSection(st)
+#else
+#include <calico/arm/common.h>
 #include <wfc.h>           // WlanBssDesc / WlanAuthData -- must precede shim.h
+#endif
 #include <string.h>
 #include <time.h>          // time() / gmtime() (RealTimeClock)
 
@@ -22,6 +31,7 @@ int nds_read_line(char *buf, int size) {
 	return (int)strlen(buf);
 }
 
+#ifndef __BLOCKSDS__
 // --- WlanBssDesc field access (struct-only, no wlan/wfc symbols referenced) ---
 unsigned nds_ap_ssid_len(const WlanBssDesc *ap) { return ap->ssid_len; }
 
@@ -47,6 +57,7 @@ void nds_auth_set_wep(WlanAuthData *a, const char *k, unsigned n) {
 	if (n > WLAN_WEP_128_LEN) n = WLAN_WEP_128_LEN;
 	memcpy(a->wep_key, k, n);
 }
+#endif // !__BLOCKSDS__
 
 int nds_fat_init(void) {
 	return fatInitDefault() ? 1 : 0;
@@ -134,6 +145,10 @@ unsigned short *nds_sprite_gfx_sub(void) {
 
 unsigned short *nds_bg_palette(void) {
 	return BG_PALETTE;
+}
+
+unsigned short *nds_bg_palette_sub(void) {
+    return BG_PALETTE_SUB;
 }
 
 unsigned short *nds_bg_gfx(void) {
@@ -301,6 +316,8 @@ void nds_init_sub_sprites_grid(void) {
 // do not provide for this target.
 //---------------------------------------------------------------------------------
 
+// picolibc (BlocksDS) provides both arc4random_buf and posix_memalign.
+#ifndef __BLOCKSDS__
 // Embedded Swift's runtime can reference arc4random_buf (e.g. for the system
 // RNG). The NDS has no entropy source and newlib's getentropy fallback is not
 // wired up here, so provide a small xorshift PRNG. NOT cryptographically secure
@@ -323,6 +340,7 @@ int posix_memalign(void **memptr, size_t alignment, size_t size) {
 	*memptr = p;
 	return 0;
 }
+#endif // !__BLOCKSDS__
 
 // ARMv4t/v5te has no atomic instructions, so LLVM emits __atomic_* libcalls.
 // The Swift code runs only on the single ARM9 core, so a short interrupt lock

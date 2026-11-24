@@ -9,70 +9,70 @@ toolchain and runs on real hardware / emulators (melonDS, DeSmuME).
 
 | Directory | Ported from | Demonstrates |
 |-----------|-------------|--------------|
-| [hello_world](hello_world)       | `hello_world`               | Console output, VBlank IRQ handler, touch read |
-| [ansi_console](ansi_console)     | `Graphics/Printing/ansi_console` | ANSI cursor escape sequences |
-| [print_both_screens](print_both_screens) | `Graphics/Printing/print_both_screens` | A text console on each screen (main + sub) |
-| [console_windows](console_windows) | `Graphics/Printing/console_windows` | Multiple windowed consoles over one map |
-| [stopwatch](stopwatch)           | `time/stopwatch`            | Hardware timer elapsed/pause, formatted output |
-| [timercallback](timercallback)   | `time/timercallback`        | Timer IRQ callback (C function pointer), PSG sound |
-| [realtimeclock](realtimeclock)   | `time/RealTimeClock`        | RTC via `time()`/`gmtime`, digital + 3D analog watch face, day-of-week calc |
-| [pxi](pxi)                       | `pxi`                       | **Dual-CPU**: Swift ARM9 ↔ custom C ARM7 over a PXI channel (firmware JEDEC ID, touch pressure) |
-| [keyboard_stdin](keyboard_stdin) | `input/keyboard/keyboard_stdin` | On-screen keyboard, callback field, `iscanf` stdin |
-| [keyboard_async](keyboard_async) | `input/keyboard/keyboard_async` | Polled keyboard via `keyboardUpdate` |
-| [sprites_simple](sprites_simple) | `Graphics/Sprites/simple`   | OAM sprites on both engines, VRAM banks, palettes |
-| [touch_test](touch_test)         | `input/Touch_Pad/touch_test` | **grit-converted sprite**, OAM, touch min/max tracking |
-| [custom_font](custom_font)       | `Graphics/Printing/custom_font` | **grit bitmap font** loaded into a console |
-| [bg_256color](bg_256color)       | `Graphics/Backgrounds/256_color_bmp` | grit 8bpp bitmap background |
-| [bg_16bit](bg_16bit)             | `Graphics/Backgrounds/16bit_color_bmp` | grit 16bpp bitmap, LZ77 `decompress` into VRAM |
-| [double_buffer](double_buffer)   | `Graphics/Backgrounds/Double_Buffer` | Double-buffered bitmap BG via map-base flip |
-| [tilemap](tilemap)               | `Graphics/grit/256colorTilemap` | grit tiles+map+palette, `BGCTRL`/char-base |
-| [effects_windows](effects_windows) | `Graphics/Effects/windows` | Hardware display window over a BG |
-| [sprite_rotate](sprite_rotate)   | `Graphics/Sprites/sprite_rotate` | `oamRotateScale`, size-doubling |
-| [bitmap_sprites](bitmap_sprites) | `Graphics/Sprites/bitmap_sprites` | Sprites in bitmap/256/16-colour formats |
-| [sprite_ext_palettes](sprite_ext_palettes) | `Graphics/Sprites/sprite_extended_palettes` | Extended sprite palettes |
-| [animate_simple](animate_simple) | `Graphics/Sprites/animate_simple` | Two sprite-animation strategies (copy vs. preload) |
-| [allocation_test](allocation_test) | `Graphics/Sprites/allocation_test` | Sprite-gfx allocator stress test, `oamAllocateGfx`/`Free` |
-| [ext_palettes_bg](ext_palettes_bg) | `Graphics/Ext_Palettes/backgrounds` | Extended BG palettes, 8bpp tiled BGs |
-| [rotscale_text](rotscale_text)   | `Graphics/Printing/rotscale_text` | Rotating/scaling text on an ExRotation BG |
-| [ortho](ortho)                   | `Graphics/3D/Ortho`         | Orthographic vs. perspective projection toggle |
-| [both_screens_3d](both_screens_3d) | `Graphics/3D/3D_Both_Screens` | 3D on both screens via display capture (cube + pyramid) |
-| [nehe1](nehe1)                   | `Graphics/3D/nehe/lesson01` | Minimal NeHe 3D setup |
-| [nehe2](nehe2)                   | `Graphics/3D/nehe/lesson02` | First polygons (triangle + quad) |
-| [nehe3](nehe3)                   | `Graphics/3D/nehe/lesson03` | Per-vertex colour |
-| [nehe4](nehe4)                   | `Graphics/3D/nehe/lesson04` | Rotation (`glRotatef`) |
-| [nehe5](nehe5)                   | `Graphics/3D/nehe/lesson05` | Solid 3D pyramid + colour cube |
-| [nehe6](nehe6)                   | `Graphics/3D/nehe/lesson06` | **PCX texture** (bin2s blob + runtime `loadPCX`) on a cube |
-| [nehe7](nehe7)                   | `Graphics/3D/nehe/lesson07` | Lit textured cube, normals, toggleable lighting |
-| [nehe8](nehe8)                   | `Graphics/3D/nehe/lesson08` | Alpha-blended translucent cube |
-| [nehe9](nehe9)                   | `Graphics/3D/nehe/lesson09` | Blended colour-cycling star field |
-| [nehe10](nehe10)                 | `Graphics/3D/nehe/lesson10` | Textured world walkthrough (runtime-parsed `World.txt`), hardware fog + shadow-polygon cube |
-| [nehe10b](nehe10b)               | `Graphics/3D/nehe/lesson10b` | All-fixed-point variant: v16/t16 geometry, integer LUT camera (`sinLerp`/`glRotatef32i`) |
-| [nehe11](nehe11)                 | `Graphics/3D/nehe/lesson11` | Waving-flag texture grid mesh |
-| [mixed_text_3d](mixed_text_3d)   | `Graphics/3D/Mixed_Text_3D` | 3D + text console sharing one screen, `%f` printf |
-| [display_list](display_list)     | `Graphics/3D/Display_List`  | Hand-built display list (packed FIFO commands) |
-| [simple_tri](simple_tri)         | `Graphics/3D/Simple_Tri`    | 3D engine, GL pipeline, fixed-point + float GL calls |
-| [simple_quad](simple_quad)       | `Graphics/3D/Simple_Quad`   | 3D `GL_QUAD`, D-pad rotation |
-| [display_list_2](display_list_2) | `Graphics/3D/Display_List_2` | **bin2o** display list (teapot), hardware lighting |
-| [toon_shading](toon_shading)     | `Graphics/3D/Toon_Shading`  | Display-list blob, toon table, stylus rotate |
-| [textured_quad](textured_quad)   | `Graphics/3D/Textured_Quad` | **Texture blob**, `glTexImage2D`, texcoords/normals |
-| [textured_cube](textured_cube)   | `Graphics/3D/Textured_Cube` | Texture blob, vertex/uv tables, display-capture motion blur |
-| [env_mapping](env_mapping)       | `Graphics/3D/Env_Mapping`   | `TEXGEN_NORMAL` reflection mapping, texture matrix |
-| [picking](picking)               | `Graphics/3D/Picking`       | 3D picking via `gluPickMatrix` + position test |
-| [boxtest](boxtest)               | `Graphics/3D/BoxTest`       | Hardware frustum `BoxTest`/`BoxTestf`, cull modes, vertex/poly RAM + `cpuTiming` readout |
-| [capture](capture)               | `Graphics/capture/ScreenShot` | Rotating bitmap/256/16-colour sprites, display capture → 24-bit BMP saved via **libfat** |
-| [rotation](rotation)             | `Graphics/Backgrounds/rotation` | Raw bitmap+palette blobs, rotation/scale background |
-| [all_in_one](all_in_one)         | `Graphics/Backgrounds/all_in_one` | ~40-demo menu: every BG type/size, HW+SW scrolling, mosaic/rotate/scale, ext palettes, multilayer — pre-assembled grit `.s` assets |
-| [paletted_cube](paletted_cube)   | `Graphics/3D/Paletted_Cube` | **All DS texture formats** (grit `.tga` + compressed blobs), palette swap |
-| [gl2d_primitives](gl2d_primitives) | `Graphics/gl2d/primitives` | **Easy GL2D**: boxes/triangles/lines/pixels, `sinLerp` |
-| [gl2d_dual_screen](gl2d_dual_screen) | `Graphics/gl2d/dual_screen` | GL2D mirrored to both screens via display capture |
-| [gl2d_fonts](gl2d_fonts)         | `Graphics/gl2d/fonts`       | GL2D sprite-set bitmap fonts (grit atlas + uvcoord tables) |
-| [gl2d_scrolling](gl2d_scrolling) | `Graphics/gl2d/scrolling`   | GL2D tile-set scrolling engine + animated sprite, camera |
-| [gl2d_sprites](gl2d_sprites)     | `Graphics/gl2d/sprites`     | GL2D sprite rotate/scale/stretch/flip, palette-swap tint |
-| [gl2d_2dplus3d](gl2d_2dplus3d)   | `Graphics/gl2d/2Dplus3D`    | 3D textured mesh (ported vertex buffer) + GL2D 2D sprites, fixed-point atan2 |
-| [wifi_autoconnect](wifi_autoconnect) | `dswifi/autoconnect`    | **dswifi**: connect via firmware WFC settings, print DHCP IP/gateway/DNS |
-| [wifi_httpget](wifi_httpget)     | `dswifi/httpget`            | **dswifi**: DNS resolve + TCP socket + live HTTP/1.1 GET, prints response |
-| [wifi_ap_search](wifi_ap_search) | `dswifi/ap_search`         | **dswifi**: AP scan/select UI, signal-strength icon (VBlank IRQ), WEP/WPA key entry via on-screen keyboard, connect + DNS |
-| [exception_test](exception_test) | `debugging/exceptionTest`   | Default exception handler, raw memory access |
+| [hello_world](examples/hello_world)       | `hello_world`               | Console output, VBlank IRQ handler, touch read |
+| [ansi_console](examples/ansi_console)     | `Graphics/Printing/ansi_console` | ANSI cursor escape sequences |
+| [print_both_screens](examples/print_both_screens) | `Graphics/Printing/print_both_screens` | A text console on each screen (main + sub) |
+| [console_windows](examples/console_windows) | `Graphics/Printing/console_windows` | Multiple windowed consoles over one map |
+| [stopwatch](examples/stopwatch)           | `time/stopwatch`            | Hardware timer elapsed/pause, formatted output |
+| [timercallback](examples/timercallback)   | `time/timercallback`        | Timer IRQ callback (C function pointer), PSG sound |
+| [realtimeclock](examples/realtimeclock)   | `time/RealTimeClock`        | RTC via `time()`/`gmtime`, digital + 3D analog watch face, day-of-week calc |
+| [pxi](examples/pxi)                       | `pxi`                       | **Dual-CPU**: Swift ARM9 ↔ custom C ARM7 over a PXI channel (firmware JEDEC ID, touch pressure) |
+| [keyboard_stdin](examples/keyboard_stdin) | `input/keyboard/keyboard_stdin` | On-screen keyboard, callback field, `iscanf` stdin |
+| [keyboard_async](examples/keyboard_async) | `input/keyboard/keyboard_async` | Polled keyboard via `keyboardUpdate` |
+| [sprites_simple](examples/sprites_simple) | `Graphics/Sprites/simple`   | OAM sprites on both engines, VRAM banks, palettes |
+| [touch_test](examples/touch_test)         | `input/Touch_Pad/touch_test` | **grit-converted sprite**, OAM, touch min/max tracking |
+| [custom_font](examples/custom_font)       | `Graphics/Printing/custom_font` | **grit bitmap font** loaded into a console |
+| [bg_256color](examples/bg_256color)       | `Graphics/Backgrounds/256_color_bmp` | grit 8bpp bitmap background |
+| [bg_16bit](examples/bg_16bit)             | `Graphics/Backgrounds/16bit_color_bmp` | grit 16bpp bitmap, LZ77 `decompress` into VRAM |
+| [double_buffer](examples/double_buffer)   | `Graphics/Backgrounds/Double_Buffer` | Double-buffered bitmap BG via map-base flip |
+| [tilemap](examples/tilemap)               | `Graphics/grit/256colorTilemap` | grit tiles+map+palette, `BGCTRL`/char-base |
+| [effects_windows](examples/effects_windows) | `Graphics/Effects/windows` | Hardware display window over a BG |
+| [sprite_rotate](examples/sprite_rotate)   | `Graphics/Sprites/sprite_rotate` | `oamRotateScale`, size-doubling |
+| [bitmap_sprites](examples/bitmap_sprites) | `Graphics/Sprites/bitmap_sprites` | Sprites in bitmap/256/16-colour formats |
+| [sprite_ext_palettes](examples/sprite_ext_palettes) | `Graphics/Sprites/sprite_extended_palettes` | Extended sprite palettes |
+| [animate_simple](examples/animate_simple) | `Graphics/Sprites/animate_simple` | Two sprite-animation strategies (copy vs. preload) |
+| [allocation_test](examples/allocation_test) | `Graphics/Sprites/allocation_test` | Sprite-gfx allocator stress test, `oamAllocateGfx`/`Free` |
+| [ext_palettes_bg](examples/ext_palettes_bg) | `Graphics/Ext_Palettes/backgrounds` | Extended BG palettes, 8bpp tiled BGs |
+| [rotscale_text](examples/rotscale_text)   | `Graphics/Printing/rotscale_text` | Rotating/scaling text on an ExRotation BG |
+| [ortho](examples/ortho)                   | `Graphics/3D/Ortho`         | Orthographic vs. perspective projection toggle |
+| [both_screens_3d](examples/both_screens_3d) | `Graphics/3D/3D_Both_Screens` | 3D on both screens via display capture (cube + pyramid) |
+| [nehe1](examples/nehe1)                   | `Graphics/3D/nehe/lesson01` | Minimal NeHe 3D setup |
+| [nehe2](examples/nehe2)                   | `Graphics/3D/nehe/lesson02` | First polygons (triangle + quad) |
+| [nehe3](examples/nehe3)                   | `Graphics/3D/nehe/lesson03` | Per-vertex colour |
+| [nehe4](examples/nehe4)                   | `Graphics/3D/nehe/lesson04` | Rotation (`glRotatef`) |
+| [nehe5](examples/nehe5)                   | `Graphics/3D/nehe/lesson05` | Solid 3D pyramid + colour cube |
+| [nehe6](examples/nehe6)                   | `Graphics/3D/nehe/lesson06` | **PCX texture** (bin2s blob + runtime `loadPCX`) on a cube |
+| [nehe7](examples/nehe7)                   | `Graphics/3D/nehe/lesson07` | Lit textured cube, normals, toggleable lighting |
+| [nehe8](examples/nehe8)                   | `Graphics/3D/nehe/lesson08` | Alpha-blended translucent cube |
+| [nehe9](examples/nehe9)                   | `Graphics/3D/nehe/lesson09` | Blended colour-cycling star field |
+| [nehe10](examples/nehe10)                 | `Graphics/3D/nehe/lesson10` | Textured world walkthrough (runtime-parsed `World.txt`), hardware fog + shadow-polygon cube |
+| [nehe10b](examples/nehe10b)               | `Graphics/3D/nehe/lesson10b` | All-fixed-point variant: v16/t16 geometry, integer LUT camera (`sinLerp`/`glRotatef32i`) |
+| [nehe11](examples/nehe11)                 | `Graphics/3D/nehe/lesson11` | Waving-flag texture grid mesh |
+| [mixed_text_3d](examples/mixed_text_3d)   | `Graphics/3D/Mixed_Text_3D` | 3D + text console sharing one screen, `%f` printf |
+| [display_list](examples/display_list)     | `Graphics/3D/Display_List`  | Hand-built display list (packed FIFO commands) |
+| [simple_tri](examples/simple_tri)         | `Graphics/3D/Simple_Tri`    | 3D engine, GL pipeline, fixed-point + float GL calls |
+| [simple_quad](examples/simple_quad)       | `Graphics/3D/Simple_Quad`   | 3D `GL_QUAD`, D-pad rotation |
+| [display_list_2](examples/display_list_2) | `Graphics/3D/Display_List_2` | **bin2o** display list (teapot), hardware lighting |
+| [toon_shading](examples/toon_shading)     | `Graphics/3D/Toon_Shading`  | Display-list blob, toon table, stylus rotate |
+| [textured_quad](examples/textured_quad)   | `Graphics/3D/Textured_Quad` | **Texture blob**, `glTexImage2D`, texcoords/normals |
+| [textured_cube](examples/textured_cube)   | `Graphics/3D/Textured_Cube` | Texture blob, vertex/uv tables, display-capture motion blur |
+| [env_mapping](examples/env_mapping)       | `Graphics/3D/Env_Mapping`   | `TEXGEN_NORMAL` reflection mapping, texture matrix |
+| [picking](examples/picking)               | `Graphics/3D/Picking`       | 3D picking via `gluPickMatrix` + position test |
+| [boxtest](examples/boxtest)               | `Graphics/3D/BoxTest`       | Hardware frustum `BoxTest`/`BoxTestf`, cull modes, vertex/poly RAM + `cpuTiming` readout |
+| [capture](examples/capture)               | `Graphics/capture/ScreenShot` | Rotating bitmap/256/16-colour sprites, display capture → 24-bit BMP saved via **libfat** |
+| [rotation](examples/rotation)             | `Graphics/Backgrounds/rotation` | Raw bitmap+palette blobs, rotation/scale background |
+| [all_in_one](examples/all_in_one)         | `Graphics/Backgrounds/all_in_one` | ~40-demo menu: every BG type/size, HW+SW scrolling, mosaic/rotate/scale, ext palettes, multilayer — pre-assembled grit `.s` assets |
+| [paletted_cube](examples/paletted_cube)   | `Graphics/3D/Paletted_Cube` | **All DS texture formats** (grit `.tga` + compressed blobs), palette swap |
+| [gl2d_primitives](examples/gl2d_primitives) | `Graphics/gl2d/primitives` | **Easy GL2D**: boxes/triangles/lines/pixels, `sinLerp` |
+| [gl2d_dual_screen](examples/gl2d_dual_screen) | `Graphics/gl2d/dual_screen` | GL2D mirrored to both screens via display capture |
+| [gl2d_fonts](examples/gl2d_fonts)         | `Graphics/gl2d/fonts`       | GL2D sprite-set bitmap fonts (grit atlas + uvcoord tables) |
+| [gl2d_scrolling](examples/gl2d_scrolling) | `Graphics/gl2d/scrolling`   | GL2D tile-set scrolling engine + animated sprite, camera |
+| [gl2d_sprites](examples/gl2d_sprites)     | `Graphics/gl2d/sprites`     | GL2D sprite rotate/scale/stretch/flip, palette-swap tint |
+| [gl2d_2dplus3d](examples/gl2d_2dplus3d)   | `Graphics/gl2d/2Dplus3D`    | 3D textured mesh (ported vertex buffer) + GL2D 2D sprites, fixed-point atan2 |
+| [wifi_autoconnect](examples/wifi_autoconnect) | `dswifi/autoconnect`    | **dswifi**: connect via firmware WFC settings, print DHCP IP/gateway/DNS |
+| [wifi_httpget](examples/wifi_httpget)     | `dswifi/httpget`            | **dswifi**: DNS resolve + TCP socket + live HTTP/1.1 GET, prints response |
+| [wifi_ap_search](examples/wifi_ap_search) | `dswifi/ap_search`         | **dswifi**: AP scan/select UI, signal-strength icon (VBlank IRQ), WEP/WPA key entry via on-screen keyboard, connect + DNS |
+| [exception_test](examples/exception_test) | `debugging/exceptionTest`   | Default exception handler, raw memory access |
 
 ## Building
 
@@ -86,11 +86,34 @@ Requirements:
 export DEVKITPRO=/opt/devkitpro
 export DEVKITARM=$DEVKITPRO/devkitARM
 
-cd hello_world && make          # or any other example dir
+cd examples/hello_world && make # or any other example dir
 # -> hello_world.nds
 
 make SWIFTC=/path/to/swiftc      # if swiftc isn't the Embedded toolchain on PATH
 ```
+
+### Building with BlocksDS (docker)
+
+The examples also build with [BlocksDS](https://blocksds.skylyrac.net) instead
+of devkitPro. The image in [docker/Dockerfile](docker/Dockerfile) contains
+BlocksDS and an Embedded Swift snapshot.
+
+```sh
+docker build -t swift-blocksds docker/
+docker/make.sh hello_world       # -> examples/hello_world/hello_world.nds
+```
+
+### Editor support (VS Code, Cursor)
+
+[.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) opens the
+repository in the `swift-blocksds` image, where the Swift plugin and
+`sourcekit-lsp` see the DS toolchain and the libnds headers. Use the
+"Reopen in Container" command of the Dev Containers plugin.
+
+[docker/ide-setup.sh](docker/ide-setup.sh) writes `compile_commands.json` and
+compiles the `NDS` module with index data to `.build/ide/`. The container runs
+it one time when it is made. Run it again in the container terminal after you
+change `Sources/NDS`, add an example, or add an asset.
 
 ## The `NDS` Swift package
 
@@ -135,8 +158,8 @@ freely. **Every example is ported to the overlay** — each `source/main.swift`
 does `import NDS` and uses the idiomatic wrappers (`Video`, `Background`,
 `Sprite`/`OAM`, `GL`, `GL2D`, `Keys`, `Console`, `Wifi`, …), dropping to raw
 `CNDS`/`_Volatile` only for the handful of genuinely low-level bits (custom
-hardware registers in [capture](capture) / [all_in_one](all_in_one), the
-`glColorTableEXT` palette calls, raw sockets in [wifi_httpget](wifi_httpget)).
+hardware registers in [capture](examples/capture) / [all_in_one](examples/all_in_one), the
+`glColorTableEXT` palette calls, raw sockets in [wifi_httpget](examples/wifi_httpget)).
 
 > **Note:** SwiftPM cannot cross-compile Embedded Swift to the DS's bare-metal
 > `armv5te`, so `swift build` does not produce a `.nds`. The package is a *source
@@ -146,7 +169,7 @@ hardware registers in [capture](capture) / [all_in_one](all_in_one), the
 ## How it works
 
 Everything shared lives in [common/](common) and [Sources/](Sources); each
-example is just a `source/main.swift` plus a three-line Makefile that sets
+example (a directory in [examples/](examples)) is just a `source/main.swift` plus a three-line Makefile that sets
 `TARGET` and `include`s [common/common.mk](common/common.mk). Examples with assets set
 `GRAPHICS := gfx` (a directory of `.png`/`.bmp`/`.tga` + `.grit` pairs) and/or
 `DATA := data` (a directory of `.bin` blobs); both can be set at once.
@@ -155,12 +178,12 @@ tables) to expose to Swift with the same `nds_asset_*()` accessor treatment.
 `ASM_ASSETS := asmdata` points at a directory of ready-made grit/Cearn `.s`
 data files (assembled and linked as-is); pair it with `EXTRA_HEADERS` for the
 matching `extern const …[]` declarations so the symbols reach Swift via the same
-`nds_asset_*()` accessors (used by [all_in_one](all_in_one)).
+`nds_asset_*()` accessors (used by [all_in_one](examples/all_in_one)).
 `ARM7_SRC := arm7` points at a directory of ARM7 C sources: instead of packaging
 calico's prebuilt ARM7, [common.mk](common/common.mk) compiles them with
 `ds7.specs` + `-lcalico_ds7` into a custom ARM7 binary and feeds that to
 `ndstool -7`. Only the ARM9 is Embedded Swift; the ARM7 stays C (low-level
-system code). Used by the dual-CPU [pxi](pxi) example.
+system code). Used by the dual-CPU [pxi](examples/pxi) example.
 
 ### Assets (grit + bin2o)
 
@@ -260,12 +283,12 @@ runtime work, not just more of the same translation:
 
 - **Audio** (`audio/maxmod/*`) — needs the `mmutil` soundbank pipeline.
 - **Filesystem** (`filesystem/*`) — libfat + DLDI / NitroFS. (The libfat *write*
-  path is already exercised by [capture](capture); the dedicated `filesystem/*`
+  path is already exercised by [capture](examples/capture); the dedicated `filesystem/*`
   demos additionally need NitroFS / directory traversal.)
 - **Wi-Fi** (`dswifi/*`) — **done**: all three examples
-  ([wifi_autoconnect](wifi_autoconnect), [wifi_httpget](wifi_httpget),
-  [wifi_ap_search](wifi_ap_search)) are ported on the dswifi stack.
-- **Dual-CPU** — the [pxi](pxi) example is **done** (Swift ARM9 + a custom C
+  ([wifi_autoconnect](examples/wifi_autoconnect), [wifi_httpget](examples/wifi_httpget),
+  [wifi_ap_search](examples/wifi_ap_search)) are ported on the dswifi stack.
+- **Dual-CPU** — the [pxi](examples/pxi) example is **done** (Swift ARM9 + a custom C
   ARM7, via `ARM7_SRC`); the `combined` templates would reuse the same path.
 - **Large GL2D demos** (`Graphics/gl2d/*`) — big, asset-heavy (but buildable on
   the existing grit + bin2o + GL foundations).
