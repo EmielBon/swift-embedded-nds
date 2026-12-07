@@ -54,6 +54,18 @@ int nds_fat_init(void);
 // Write a buffer to a file via stdio (libfat-backed). Returns 1 on success, 0 on failure.
 int nds_write_file(const char *name, const void *data, unsigned len);
 
+// NitroFS: mount the file system inside the .nds file. After this, stdio opens
+// its files with a path such as "/name.bin" or "nitro:/name.bin". Returns
+// nonzero on success. BlocksDS only; with devkitPro it returns 0.
+int nds_nitrofs_init(void);
+
+// The size of a file in bytes via stdio, or -1 if the file can't be opened.
+long nds_file_size(const char *name);
+
+// Read at most `capacity` bytes from the start of a file via stdio. Returns the
+// number of bytes read, or -1 if the file can't be opened.
+long nds_read_file(const char *name, void *data, unsigned capacity);
+
 // Read a line from stdin (keyboard), stripping the trailing newline.
 // Returns the length, or -1 on EOF. (ap_search SSID / key entry.)
 int nds_read_line(char *buf, int size);

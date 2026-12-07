@@ -10,6 +10,9 @@
 
 #include <fat.h>
 #ifdef __BLOCKSDS__
+#include <filesystem.h>     // nitroFSInit (part of libnds in BlocksDS)
+#endif
+#ifdef __BLOCKSDS__
 // BlocksDS: no calico, and picolibc has no integer-only stdio variants.
 #define iprintf printf
 #define iscanf  scanf
@@ -61,6 +64,31 @@ void nds_auth_set_wep(WlanAuthData *a, const char *k, unsigned n) {
 
 int nds_fat_init(void) {
 	return fatInitDefault() ? 1 : 0;
+}
+
+int nds_nitrofs_init(void) {
+#ifdef __BLOCKSDS__
+	return nitroFSInit(NULL) ? 1 : 0;
+#else
+	return 0; // needs libfilesystem, which the devkitPro build doesn't link
+#endif
+}
+
+long nds_file_size(const char *name) {
+	FILE *f = fopen(name, "rb");
+	if (!f) return -1;
+	long size = -1;
+	if (fseek(f, 0, SEEK_END) == 0) size = ftell(f);
+	fclose(f);
+	return size;
+}
+
+long nds_read_file(const char *name, void *data, unsigned capacity) {
+	FILE *f = fopen(name, "rb");
+	if (!f) return -1;
+	size_t n = fread(data, 1, capacity, f);
+	fclose(f);
+	return (long)n;
 }
 
 int nds_write_file(const char *name, const void *data, unsigned len) {

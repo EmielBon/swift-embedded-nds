@@ -4,7 +4,7 @@
 # common.mk includes this file instead of its devkitPro rules when BLOCKSDS is
 # set in the environment (the BlocksDS docker images set it). The example
 # Makefile interface is the same: TARGET, NDS_TITLE, NDS_SUBTITLE, GRAPHICS,
-# DATA.
+# DATA. BlocksDS only: NITROFSDIR and NITROFS_DEPS.
 #
 # Differences from the devkitPro build:
 #   - libnds is the BlocksDS fork (no calico), and the C library is picolibc.
@@ -139,6 +139,17 @@ ASSET_H		+=	$(addprefix $(BUILD)/,$(BINFILES:.bin=_bin.h)) $(addprefix $(BUILD)/
 ASSET_O		+=	$(addprefix $(BUILD)/,$(BINFILES:.bin=_bin.o)) $(addprefix $(BUILD)/,$(PCXFILES:.pcx=_pcx.o))
 endif
 
+# NITROFSDIR -- a folder that goes into the ROM as its NitroFS file system
+#               (read it with NitroFS.initialize() and Filesystem.read).
+# NITROFS_DEPS -- the files that make must build before it packs the ROM.
+#               Set both before the include of this makefile.
+NITROFSDIR	?=
+NITROFS_DEPS	?=
+NDSTOOL_FS	:=
+ifneq ($(strip $(NITROFSDIR)),)
+NDSTOOL_FS	:=	-d $(NITROFSDIR)
+endif
+
 EXTRA_HEADERS	?=
 
 ASSET_FLAGS	:=
@@ -239,10 +250,10 @@ $(TARGET).elf: $(OFILES)
 	@echo linking $(notdir $@)
 	$(LD) $(LDFLAGS) $(OFILES) -Wl,--start-group $(SWIFT_LIBS) $(LIBS) -Wl,--end-group -o $@
 
-$(TARGET).nds: $(TARGET).elf $(ARM7ELF)
+$(TARGET).nds: $(TARGET).elf $(ARM7ELF) $(NITROFS_DEPS)
 	@echo packaging $(notdir $@)
 	$(NDSTOOL) -c $@ -9 $(TARGET).elf -7 $(ARM7ELF) \
-		-b $(NDS_ICON) "$(NDS_TITLE);$(NDS_SUBTITLE);swift-nds"
+		-b $(NDS_ICON) "$(NDS_TITLE);$(NDS_SUBTITLE);swift-nds" $(NDSTOOL_FS)
 
 clean:
 	@echo clean ...
