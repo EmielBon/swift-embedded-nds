@@ -11,6 +11,12 @@
 # here, and run docker/test-runtime.sh and an example in an emulator.
 ARG BLOCKSDS_IMAGE=skylyrac/blocksds@sha256:c5f19b95d9c2f312e6a68ea244d2ed5120203b4b82af9785937a349096f8e5e4
 
+# Node runs build tools of a project that are written in JavaScript. Only the
+# program is copied, without npm. This digest is node:24.24.0-bookworm-slim.
+ARG NODE_IMAGE=node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+
+FROM ${NODE_IMAGE} AS node
+
 FROM ${BLOCKSDS_IMAGE} AS swift-full
 ARG SWIFT_SNAPSHOT=swift-DEVELOPMENT-SNAPSHOT-2026-11-01-a
 RUN mkdir -p /opt/swift \
@@ -42,6 +48,7 @@ FROM ${BLOCKSDS_IMAGE}
 RUN apt-get update \
  && apt-get install -y --no-install-recommends libedit2 libncurses6 libsqlite3-0 libuuid1 libxml2 zlib1g \
  && rm -rf /var/lib/apt/lists/*
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=swift-full /opt/swift-slim /opt/swift
 ENV PATH=/opt/swift/usr/bin:$PATH
 WORKDIR /work
